@@ -1,4 +1,9 @@
-# Flaky Fix — bdev-flaky-fix
+🌐 **English** | [Español](README.es.md)
+
+![Version](https://img.shields.io/badge/Version-0.0.3-informational)
+![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
+
+# bdev-flaky-fix
 
 An AI agent skill that diagnoses intermittent test failures and removes non-deterministic dependencies.
 
