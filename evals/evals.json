@@ -1,0 +1,34 @@
+{
+  "evals": [
+    {
+      "id": "flaky-clock-dependent",
+      "prompt": "Test suite fails intermittently with 'expected current timestamp but got different'. The test uses Date.now() in assertions.",
+      "should_trigger": true,
+      "assertions": [
+        "Detects Date.now(), new Date(), or System.currentTimeMillis() usage",
+        "Identifies clock-dependent assertions in test or setup",
+        "Proposes sinon.useFakeTimers() or equivalent mocking"
+      ]
+    },
+    {
+      "id": "flaky-async-race",
+      "prompt": "User reports: 'Test passes locally but fails in CI. It seems to involve an async call that sometimes resolves too late.'",
+      "should_trigger": true,
+      "assertions": [
+        "Detects missing await or unresolved promises",
+        "Identifies race conditions between async operations",
+        "Suggests proper async/await patterns or done callbacks"
+      ]
+    },
+    {
+      "id": "flaky-shared-state",
+      "prompt": "Tests pass individually but fail when run together. The test file modifies a global variable in setup.",
+      "should_trigger": true,
+      "assertions": [
+        "Detects global state mutation in beforeEach/beforeAll",
+        "Identifies shared variables between tests",
+        "Proposes fixture isolation or cleanup in afterEach"
+      ]
+    }
+  ]
+}
