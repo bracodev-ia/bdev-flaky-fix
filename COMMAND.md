@@ -1,7 +1,7 @@
 ---
 name: bdev-flaky-fix
 description: Diagnose non-deterministic tests caused by shared state, clock drift, or async race conditions.
-version: "0.0.2"
+version: "0.0.3"
 trigger: bdev:flaky-tests
 ---
 

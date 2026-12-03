@@ -7,6 +7,7 @@ An AI agent skill that diagnoses intermittent test failures and removes non-dete
 - Identifies shared state, clock sensitivity, and async race conditions.
 - Replaces unstable fixtures with deterministic setups.
 - Evaluates test stability with benchmark scenarios.
+- Includes guardrails for safe test modifications.
 - Helps stabilize CI/CD test pipelines.
 
 ## Repository Structure
@@ -15,6 +16,7 @@ An AI agent skill that diagnoses intermittent test failures and removes non-dete
 - `evals/evals.json`: Evaluation benchmarks.
 - `README.md`: English documentation.
 - `README.es.md`: Bilingual documentation.
+- `LICENSE`: MIT License.
 
 ## Installation
 
@@ -34,6 +36,13 @@ Run eval scenarios to verify skill behavior:
 ```bash
 # Verify each scenario in evals/evals.json passes
 ```
+
+## Guardrails & Verification
+
+- **Out of Scope**: Does not modify production code, only test files.
+- **No Deletion**: Never delete tests; only fix their non-determinism.
+- **Safe Defaults**: Always backup or document original test state before changes.
+- **Verification**: Run test suite in random order, execute 3+ times to confirm stability.
 
 ## License
 

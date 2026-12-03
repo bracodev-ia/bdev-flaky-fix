@@ -7,6 +7,7 @@ Skill para agentes de IA que diagnostica pruebas intermitentes y elimina depende
 - Identifica estado compartido, sensibilidad al reloj y condiciones de carrera asíncronas.
 - Reemplaza fixtures inestables por configuraciones deterministas.
 - Evalúa la estabilidad de pruebas con escenarios de benchmark.
+- Incluye guardrails para modificaciones seguras de pruebas.
 - Ayuda a estabilizar pipelines de pruebas en CI/CD.
 
 ## Estructura del Repositorio
@@ -15,6 +16,7 @@ Skill para agentes de IA que diagnostica pruebas intermitentes y elimina depende
 - `evals/evals.json`: Benchmarks de evaluación.
 - `README.md`: Documentación en inglés.
 - `README.es.md`: Documentación en español.
+- `LICENSE`: Licencia MIT.
 
 ## Instalación
 
@@ -34,6 +36,13 @@ Ejecuta los escenarios de evaluación para verificar el comportamiento del skill
 ```bash
 # Verifica cada escenario en evals/evals.json
 ```
+
+## Límites y Verificación
+
+- **Fuera de alcance**: No modifica código de producción, solo archivos de pruebas.
+- **Sin eliminación**: Nunca elimina pruebas; solo corrige su no determinismo.
+- **Valores seguros**: Siempre respalda o documenta el estado original de la prueba antes de cambios.
+- **Verificación**: Ejecuta la suite de pruebas en orden aleatorio, 3+ veces para confirmar estabilidad.
 
 ## Licencia
 

@@ -13,7 +13,7 @@ This project follows Semantic Versioning:
 
 - **v0.0.1**: Initial scaffolding
 - **v0.0.2**: Evaluations & trigger tuning
-- **v0.0.3**: Guardrails & verification
+- **v0.0.3**: Guardrails & verification (current)
 - **v0.0.4+**: Standards & edge-case hardening
 
 ## Guidelines

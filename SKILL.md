@@ -1,7 +1,7 @@
 ---
 name: bdev-flaky-fix
 description: Diagnose non-deterministic tests caused by shared state, clock drift, or async race conditions.
-version: "0.0.2"
+version: "0.0.3"
 trigger: bdev:flaky-tests
 ---
 
@@ -21,6 +21,19 @@ Diagnose intermittent test failures and eliminate sources of non-determinism.
 - Test passes locally but fails intermittently in CI pipelines.
 - User reports flaky tests, race conditions, or timing-dependent failures.
 - Trigger: `bdev:flaky-tests`
+
+## Guardrails
+
+- **Out of Scope**: Does not modify production code, only test files.
+- **No Deletion**: Never delete tests; only fix their non-determinism.
+- **Safe Defaults**: Always backup or document original test state before changes.
+- **CI Only**: Do not run fixes in production environments.
+
+## Verification
+
+- Run test suite in random order (e.g., `--randomize` flag in Vitest/Jest)
+- Execute tests at least 3 times to confirm stability
+- Verify no regressions in passing tests
 
 ## Output
 
