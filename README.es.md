@@ -1,9 +1,13 @@
+![splash](splash.webp)
+
+<p align="center">
+
 🌐 [English](README.md) | **Español**
 
 ![Versión](https://img.shields.io/badge/Versión-0.0.3-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
 
-![splash](splash.webp)
+</p>
 
 Diagnosticar fallos intermitentes en pruebas y eliminar fuentes de no determinismo en tu suite de pruebas.
 

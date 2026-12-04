@@ -1,9 +1,13 @@
+![splash](splash.webp)
+
+<p align="center">
+
 🌐 **English** | [Español](README.es.md)
 
 ![Version](https://img.shields.io/badge/Version-0.0.3-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
 
-![splash](splash.webp)
+</p>
 
 Diagnose intermittent test failures and eliminate sources of non-determinism in your test suite.
 
