@@ -4,7 +4,7 @@
 
 🌐 [English](README.md) | **Español**
 
-![Versión](https://img.shields.io/badge/Versión-0.0.3-informational)
+![Versión](https://img.shields.io/badge/Versión-0.0.4-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
 
 </p>
@@ -13,18 +13,19 @@ Diagnosticar fallos intermitentes en pruebas y eliminar fuentes de no determinis
 
 ## Características
 
-- Identifica estado compartido, sensibilidad al reloj y condiciones de carrera asíncronas.
-- Reemplaza fixtures inestables por configuraciones deterministas.
-- Evalúa la estabilidad de pruebas con escenarios de benchmark.
-- Incluye guardrails para modificaciones seguras de pruebas.
-- Ayuda a estabilizar pipelines de pruebas en CI/CD.
+- Detecta estado compartido, sensibilidad al reloj, condiciones de carrera asíncronas y semillas aleatorias.
+- Reemplaza fixtures inestables por sustituciones deterministas.
+- Maneja casos extremos: bucles anidados, APIs externas, estado de base de datos, ejecución paralelo.
+- Incluye 5 escenarios de evaluación para pruebas completas.
+- Proporciona salida estructurada con rutas de archivos y números de línea.
 
 ## Estructura del Repositorio
 
 - `SKILL.md`: Instrucciones principales del skill.
-- `evals/evals.json`: Benchmarks de evaluación.
+- `evals/evals.json`: 5 benchmarks de evaluación.
 - `README.md`: Documentación en inglés.
 - `README.es.md`: Documentación en español.
+- `CONTRIBUTING.md`: Guía de contribuciones.
 - `LICENSE`: Licencia MIT.
 
 ## Instalación
@@ -52,6 +53,14 @@ Ejecuta los escenarios de evaluación para verificar el comportamiento del skill
 - **Sin eliminación**: Nunca elimina pruebas; solo corrige su no determinismo.
 - **Valores seguros**: Siempre respalda o documenta el estado original de la prueba antes de cambios.
 - **Verificación**: Ejecuta la suite de pruebas en orden aleatorio, 3+ veces para confirmar estabilidad.
+
+## Casos Extremos
+
+- Bucles anidados que causan fallos en cascada
+- APIs externas (mockeadas vs sin mockear)
+- Rollback de transacciones de base de datos
+- Seguridad en ejecución paralela
+- Problemas de timeout en entornos lentos
 
 ## Licencia
 

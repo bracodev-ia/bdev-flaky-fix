@@ -4,7 +4,7 @@
 
 🌐 **English** | [Español](README.es.md)
 
-![Version](https://img.shields.io/badge/Version-0.0.3-informational)
+![Version](https://img.shields.io/badge/Version-0.0.4-informational)
 ![Skills](https://img.shields.io/badge/OpenCode-Skills-blue)
 
 </p>
@@ -13,18 +13,19 @@ Diagnose intermittent test failures and eliminate sources of non-determinism in 
 
 ## Features
 
-- Identifies shared state, clock sensitivity, and async race conditions.
-- Replaces unstable fixtures with deterministic setups.
-- Evaluates test stability with benchmark scenarios.
-- Includes guardrails for safe test modifications.
-- Helps stabilize CI/CD test pipelines.
+- Detects shared state, clock sensitivity, async race conditions, and random seeds.
+- Replaces unstable fixtures with deterministic substitutions.
+- Handles edge cases: nested loops, external APIs, database state, parallel execution.
+- Includes 5 evaluation scenarios for comprehensive testing.
+- Provides structured output with file paths and line numbers.
 
 ## Repository Structure
 
 - `SKILL.md`: Core skill instructions.
-- `evals/evals.json`: Evaluation benchmarks.
+- `evals/evals.json`: 5 evaluation benchmarks.
 - `README.md`: English documentation.
 - `README.es.md`: Bilingual documentation.
+- `CONTRIBUTING.md`: Contribution guidelines.
 - `LICENSE`: MIT License.
 
 ## Installation
@@ -52,6 +53,14 @@ Run eval scenarios to verify skill behavior:
 - **No Deletion**: Never delete tests; only fix their non-determinism.
 - **Safe Defaults**: Always backup or document original test state before changes.
 - **Verification**: Run test suite in random order, execute 3+ times to confirm stability.
+
+## Edge Cases
+
+- Nested loops causing cascade failures
+- External APIs (mocked vs unmocked)
+- Database transaction rollback
+- Parallel execution safety
+- Timeout issues in slow environments
 
 ## License
 

@@ -22,12 +22,32 @@
     },
     {
       "id": "flaky-shared-state",
-      "prompt": "Tests pass individually but fail when run together. The test file modifies a global variable in setup.",
+      "prompt": "Tests pass individually but fail when run together. The test file modifies a global variable in beforeEach.",
       "should_trigger": true,
       "assertions": [
         "Detects global state mutation in beforeEach/beforeAll",
         "Identifies shared variables between tests",
         "Proposes fixture isolation or cleanup in afterEach"
+      ]
+    },
+    {
+      "id": "flaky-random-seed",
+      "prompt": "Test uses Math.random() for test data and produces different results each run.",
+      "should_trigger": true,
+      "assertions": [
+        "Detects Math.random() or similar in test setup",
+        "Identifies non-deterministic test data generation",
+        "Proposes fixed seed or deterministic data factory"
+      ]
+    },
+    {
+      "id": "flaky-parallel-unsafe",
+      "prompt": "Tests fail when run with --parallel but pass sequentially. The test accesses a shared singleton.",
+      "should_trigger": true,
+      "assertions": [
+        "Detects shared singleton or static mutable state",
+        "Identifies file system or network side effects",
+        "Suggests test isolation improvements"
       ]
     }
   ]
