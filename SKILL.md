@@ -1,8 +1,10 @@
 ---
 name: bdev-flaky-fix
-description: Diagnose non-deterministic tests caused by shared state, clock drift, or async race conditions.
-version: "0.0.4"
-trigger: bdev:flaky-tests
+description: Fixes non-deterministic tests caused by shared state, clock drift, or async race conditions. Use when tests pass locally but fail intermittently in CI pipelines.
+metadata:
+  version: "0.0.4"
+  categories: [testing, debugging]
+  risk: safe
 ---
 
 # Flaky Fix
@@ -20,7 +22,6 @@ Diagnose intermittent test failures and eliminate sources of non-determinism.
 
 - Test passes locally but fails intermittently in CI pipelines.
 - User reports flaky tests, race conditions, or timing-dependent failures.
-- Trigger: `bdev:flaky-tests`
 
 ## Edge Cases
 
@@ -47,7 +48,23 @@ Diagnose intermittent test failures and eliminate sources of non-determinism.
 
 ## Output
 
-Provide a structured summary:
-- Detected issue type per file
-- Applied fix description
-- Verification results
+```json
+{
+  "file": "tests/user.test.ts",
+  "issues": [
+    {
+      "type": "clock-dependency",
+      "line": 15,
+      "description": "Uses Date.now() in test assertion"
+    }
+  ],
+  "fixes": [
+    {
+      "type": "frozen-clock",
+      "description": "Replace Date.now() with Sinon's fake timers"
+    }
+  ],
+  "verified": true,
+  "iterations": 3
+}
+```

@@ -1,11 +1,13 @@
 ---
 name: bdev-flaky-fix
-description: Diagnose non-deterministic tests caused by shared state, clock drift, or async race conditions.
-version: "0.0.4"
-trigger: bdev:flaky-tests
+description: Fixes non-deterministic tests caused by shared state, clock drift, or async race conditions. Use when tests pass locally but fail intermittently in CI pipelines.
+metadata:
+  version: "0.0.4"
+  categories: [testing, debugging]
+  risk: safe
 ---
 
-# Flaky Test Quarantine
+# Flaky Fix
 
 Analyze intermittent test failures and eliminate sources of non-determinism.
 
